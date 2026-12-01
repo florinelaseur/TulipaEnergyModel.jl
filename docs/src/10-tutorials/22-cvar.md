@@ -179,7 +179,7 @@ In the bad wind year (rep period 2 or scenario 2, wind covers only 10 MW), the g
 When CVaR is active, the model creates two auxiliary variables:
 
 - **$v^\mu$** (`var_value_at_risk_threshold_mu`): the Value-at-Risk threshold, i.e. the cost level below which a fraction $\alpha$ of scenarios fall.
-- **$v^\xi_s$** (`var_tail_excess_slack_xi`): the tail excess for scenario $s$, representing by how much scenario $s$ costs exceed the VaR threshold.
+- **$v^\xi_s$** (`var_tail_excess_slack_u`): the tail excess for scenario $s$, representing by how much scenario $s$ costs exceed the VaR threshold.
 
 ```@example cvar
 mu_df = DataFrame(DuckDB.query(connection, "SELECT solution AS var_mu FROM var_value_at_risk_threshold_mu"))
@@ -189,7 +189,7 @@ println("VaR threshold μ = ", mu_df.var_mu[1], " €")
 ```@example cvar
 DataFrame(DuckDB.query(connection, """
     SELECT s.scenario, s.description, x.solution AS xi_s
-    FROM var_tail_excess_slack_xi As x
+    FROM var_tail_excess_slack_u As x
     JOIN stochastic_scenario s ON x.id = s.scenario
     ORDER BY s.scenario
 """))

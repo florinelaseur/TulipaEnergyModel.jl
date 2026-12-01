@@ -129,7 +129,7 @@ end
 
     # Extract the variables
     flow = variables[:flow].container
-    tail_excess_vars = variables[:tail_excess_slack_xi].container
+    tail_excess_vars = variables[:tail_excess_slack_u].container
     value_at_risk_threshold_mu = only(variables[:value_at_risk_threshold_mu].container)
 
     # Create expected flows operational cost per scenario
@@ -185,7 +185,7 @@ end
 
     model = energy_problem.model
     scenario_tail_excess_indices = energy_problem.constraints[:scenario_tail_excess].indices
-    tail_excess_vars = energy_problem.variables[:tail_excess_slack_xi].container
+    tail_excess_vars = energy_problem.variables[:tail_excess_slack_u].container
     value_at_risk_threshold_mu =
         only(energy_problem.variables[:value_at_risk_threshold_mu].container)
 

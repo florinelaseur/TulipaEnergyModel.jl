@@ -48,16 +48,16 @@
     variables = energy_problem.variables
     cvar_expr = energy_problem.model[:conditional_value_at_risk_term]
     value_at_risk_threshold_mu = only(variables[:value_at_risk_threshold_mu].container)
-    tail_excess_slack_xi = variables[:tail_excess_slack_xi].container
+    tail_excess_slack_u = variables[:tail_excess_slack_u].container
 
     @test JuMP.constant(cvar_expr) == 0.0
     @test isapprox(JuMP.coefficient(cvar_expr, value_at_risk_threshold_mu), 1.0)
     @test isapprox(
-        JuMP.coefficient(cvar_expr, tail_excess_slack_xi[1]),
+        JuMP.coefficient(cvar_expr, tail_excess_slack_u[1]),
         probability_scenario_1 / (1 - alpha),
     )
     @test isapprox(
-        JuMP.coefficient(cvar_expr, tail_excess_slack_xi[2]),
+        JuMP.coefficient(cvar_expr, tail_excess_slack_u[2]),
         probability_scenario_2 / (1 - alpha),
     )
 end

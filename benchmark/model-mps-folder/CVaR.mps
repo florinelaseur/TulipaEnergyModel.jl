@@ -91,10 +91,10 @@ COLUMNS
     value_at_risk_threshold_mu scenario_tail_excess[1] 1
     value_at_risk_threshold_mu scenario_tail_excess[2] 1
     value_at_risk_threshold_mu OBJ 0.5
-    tail_excess_slack_xi[1] scenario_tail_excess[1] 1
-    tail_excess_slack_xi[1] OBJ 1.5000000000000002
-    tail_excess_slack_xi[2] scenario_tail_excess[2] 1
-    tail_excess_slack_xi[2] OBJ 1.0000000000000002
+    tail_excess_slack_u[1] scenario_tail_excess[1] 1
+    tail_excess_slack_u[1] OBJ 1.5000000000000002
+    tail_excess_slack_u[2] scenario_tail_excess[2] 1
+    tail_excess_slack_u[2] OBJ 1.0000000000000002
 RHS
     rhs       max_output_flows_limit_aggregated_vintage_method[ens,2030,1,1:1] 200
     rhs       max_output_flows_limit_aggregated_vintage_method[ens,2030,1,2:2] 200
@@ -162,8 +162,8 @@ BOUNDS
  PL bounds    flow[(ens,demand),2030,2,3:3]
  LO bounds    value_at_risk_threshold_mu 0
  PL bounds    value_at_risk_threshold_mu
- LO bounds    tail_excess_slack_xi[1] 0
- PL bounds    tail_excess_slack_xi[1]
- LO bounds    tail_excess_slack_xi[2] 0
- PL bounds    tail_excess_slack_xi[2]
+ LO bounds    tail_excess_slack_u[1] 0
+ PL bounds    tail_excess_slack_u[1]
+ LO bounds    tail_excess_slack_u[2] 0
+ PL bounds    tail_excess_slack_u[2]
 ENDATA

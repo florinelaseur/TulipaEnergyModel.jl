@@ -22,9 +22,9 @@ function add_conditional_value_at_risk_variables!(model, variables)
     ]
 
     # Add variable for the tail excess slack xi for each scenario
-    tail_excess_slack_xi_indices = variables[:tail_excess_slack_xi].indices
-    variables[:tail_excess_slack_xi].container = [
-        @variable(model, lower_bound = 0.0, base_name = "tail_excess_slack_xi[$(row.scenario)]",) for row in tail_excess_slack_xi_indices
+    tail_excess_slack_u_indices = variables[:tail_excess_slack_u].indices
+    variables[:tail_excess_slack_u].container = [
+        @variable(model, lower_bound = 0.0, base_name = "tail_excess_slack_u[$(row.scenario)]",) for row in tail_excess_slack_u_indices
     ]
     return
 end

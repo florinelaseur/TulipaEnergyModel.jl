@@ -622,10 +622,10 @@ drop sequence id
 create sequence id start 1
 ;
 
-drop table if exists var_tail_excess_slack_xi
+drop table if exists var_tail_excess_slack_u
 ;
 
-create table var_tail_excess_slack_xi as
+create table var_tail_excess_slack_u as
 with ordered_scenarios as (
     select
         scenario,

@@ -40,14 +40,14 @@ function _add_conditional_value_at_risk_term!(
     end
 
     value_at_risk_threshold_mu = variables[:value_at_risk_threshold_mu].container[1]
-    tail_excess_slack_xi = variables[:tail_excess_slack_xi].container
-    indices = variables[:tail_excess_slack_xi].indices
+    tail_excess_slack_u = variables[:tail_excess_slack_u].container
+    indices = variables[:tail_excess_slack_u].indices
 
     @expression(
         model,
         conditional_value_at_risk_term,
         value_at_risk_threshold_mu +
-        (1 / (1 - alpha)) * sum(row.probability * tail_excess_slack_xi[row.id] for row in indices)
+        (1 / (1 - alpha)) * sum(row.probability * tail_excess_slack_u[row.id] for row in indices)
     )
     _add_to_objective!(
         connection,

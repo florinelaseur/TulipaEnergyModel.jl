@@ -16,7 +16,7 @@ Add the scenario tail-excess constraints for the conditional value at risk
 For each scenario row `s` in `cons_scenario_tail_excess`, this function adds
 the constraint `xi[s] >= total_cost_per_scenario[s] - mu`.
 
-If `tail_excess_slack_xi` is empty, no constraints are attached.
+If `tail_excess_slack_u` is empty, no constraints are attached.
 """
 function add_scenario_tail_excess_constraints!(
     connection,
@@ -27,10 +27,10 @@ function add_scenario_tail_excess_constraints!(
 )
     let table_name = :scenario_tail_excess, cons = constraints[table_name]
         indices = _append_scenario_tail_excess_data_to_indices(connection, table_name)
-        if isempty(variables[:tail_excess_slack_xi].container)
+        if isempty(variables[:tail_excess_slack_u].container)
             return nothing
         end
-        var_tail_excess_slack_xi = variables[:tail_excess_slack_xi].container
+        var_tail_excess_slack_u = variables[:tail_excess_slack_u].container
         total_operational_cost_per_scenario =
             expressions[:scenario_tail_excess].expressions[:total_operational_cost_per_scenario]
         var_value_at_risk_threshold_mu = variables[:value_at_risk_threshold_mu].container[1]
@@ -41,7 +41,7 @@ function add_scenario_tail_excess_constraints!(
             [
                 @constraint(
                     model,
-                    var_tail_excess_slack_xi[row.id::Int64] >=
+                    var_tail_excess_slack_u[row.id::Int64] >=
                     total_operational_cost_per_scenario[row.id::Int64] -
                     var_value_at_risk_threshold_mu,
                     base_name = "$table_name[$(row.scenario)]"

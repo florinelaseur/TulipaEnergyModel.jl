@@ -37,10 +37,10 @@
     end
 
     # Test tail excess slack `ξ` variable
-    @test haskey(energy_problem.variables, :tail_excess_slack_xi)
-    tail_excess_slack_xi = energy_problem.variables[:tail_excess_slack_xi].container
-    @test length(tail_excess_slack_xi) == 2
-    for var in tail_excess_slack_xi
+    @test haskey(energy_problem.variables, :tail_excess_slack_u)
+    tail_excess_slack_u = energy_problem.variables[:tail_excess_slack_u].container
+    @test length(tail_excess_slack_u) == 2
+    for var in tail_excess_slack_u
         _test_variable_properties(var, 0.0, nothing)
     end
 end
@@ -61,9 +61,9 @@ end
     value_at_risk_threshold_mu = energy_problem.variables[:value_at_risk_threshold_mu].container
     @test length(value_at_risk_threshold_mu) == 0
 
-    # the dictionary of variables should have the key :tail_excess_slack_xi
-    @test haskey(energy_problem.variables, :tail_excess_slack_xi)
+    # the dictionary of variables should have the key :tail_excess_slack_u
+    @test haskey(energy_problem.variables, :tail_excess_slack_u)
     # but the container should be empty
-    tail_excess_slack_xi = energy_problem.variables[:tail_excess_slack_xi].container
-    @test length(tail_excess_slack_xi) == 0
+    tail_excess_slack_u = energy_problem.variables[:tail_excess_slack_u].container
+    @test length(tail_excess_slack_u) == 0
 end

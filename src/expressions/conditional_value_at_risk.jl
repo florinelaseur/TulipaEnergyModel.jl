@@ -5,21 +5,21 @@ Add scenario tail excess expressions to the model for the conditional value at r
 """
 function add_scenario_tail_excess_expressions!(connection, model, variables, expressions)
     # both the expression and the constraints for the conditional value at risk feature
-    # depend on the var_tail_excess_slack_xi variable creation
+    # depend on the var_tail_excess_slack_u variable creation
     DuckDB.query(
         connection,
         """
         CREATE OR REPLACE TABLE expr_scenario_tail_excess AS
         SELECT
             *
-        FROM var_tail_excess_slack_xi
+        FROM var_tail_excess_slack_u
         ORDER BY id
         """,
     )
 
     expressions[:scenario_tail_excess] = TulipaExpression(connection, "expr_scenario_tail_excess")
 
-    if isempty(variables[:tail_excess_slack_xi].container)
+    if isempty(variables[:tail_excess_slack_u].container)
         attach_expression!(
             expressions[:scenario_tail_excess],
             :total_operational_cost_per_scenario,

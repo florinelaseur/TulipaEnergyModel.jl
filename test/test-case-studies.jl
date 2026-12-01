@@ -171,7 +171,7 @@ end
     # CVaR variables and constraints should be created (lambda > 0, n_scenarios > 1)
     @test haskey(energy_problem.model, :conditional_value_at_risk_term)
     @test !isempty(energy_problem.variables[:value_at_risk_threshold_mu].container)
-    @test !isempty(energy_problem.variables[:tail_excess_slack_xi].container)
+    @test !isempty(energy_problem.variables[:tail_excess_slack_u].container)
     # populate_with_defaults shouldn't change the solution
     TulipaEnergyModel.populate_with_defaults!(connection)
     energy_problem = TulipaEnergyModel.run_scenario(connection; show_log = false)

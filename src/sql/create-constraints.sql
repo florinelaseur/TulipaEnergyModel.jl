@@ -1211,7 +1211,7 @@ create table cons_scenario_tail_excess as
 select
     *
 from
-    var_tail_excess_slack_xi
+    var_tail_excess_slack_u
 ;
 
 create sequence id start 1
